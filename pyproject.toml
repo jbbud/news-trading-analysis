@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "news-trading-analysis"
+version = "0.1.0"
+description = "GlobeNewswire news-to-market reaction MVP for abnormal return and volatility prediction."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "joblib>=1.4",
+    "lxml>=5.2",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pandas-market-calendars>=5.0",
+    "pyarrow>=16.0",
+    "requests>=2.32",
+    "scikit-learn>=1.5",
+    "sentence-transformers>=3.0",
+    "streamlit>=1.36",
+    "tzdata>=2024.1",
+    "vaderSentiment>=3.3",
+    "yfinance>=0.2.40"
+]
+
+[project.optional-dependencies]
+nlp = ["spacy>=3.7"]
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[project.scripts]
+news-reaction = "news_reaction.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["news_reaction*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
